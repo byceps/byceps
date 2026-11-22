@@ -52,13 +52,13 @@ def insert_ignore_on_conflict(table: Table, values: dict[str, Any]) -> None:
     """Insert the record identified by the primary key (specified as
     part of the values), or do nothing on conflict.
     """
-    query = (
+    stmt = (
         insert(table)
         .values(**values)
         .on_conflict_do_nothing(constraint=table.primary_key)
     )
 
-    db.session.execute(query)
+    db.session.execute(stmt)
     db.session.commit()
 
 
@@ -90,11 +90,11 @@ def execute_upsert(
     table: Table, identifier: dict[str, Any], replacement: dict[str, Any]
 ) -> None:
     """Execute, but do not commit, an UPSERT."""
-    query = _build_upsert_query(table, identifier, replacement)
-    db.session.execute(query)
+    stmt = _build_upsert_stmt(table, identifier, replacement)
+    db.session.execute(stmt)
 
 
-def _build_upsert_query(
+def _build_upsert_stmt(
     table: Table, identifier: dict[str, Any], replacement: dict[str, Any]
 ) -> Insert:
     values = identifier.copy()
