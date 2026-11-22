@@ -16,7 +16,6 @@ from flask_sqlalchemy.pagination import Pagination
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.sql import Select
-from sqlalchemy.sql.dml import Insert
 from sqlalchemy.sql.schema import Table
 
 
@@ -90,18 +89,13 @@ def execute_upsert(
     table: Table, identifier: dict[str, Any], replacement: dict[str, Any]
 ) -> None:
     """Execute, but do not commit, an UPSERT."""
-    stmt = _build_upsert_stmt(table, identifier, replacement)
-    db.session.execute(stmt)
-
-
-def _build_upsert_stmt(
-    table: Table, identifier: dict[str, Any], replacement: dict[str, Any]
-) -> Insert:
     values = identifier.copy()
     values.update(replacement)
 
-    return (
+    stmt = (
         insert(table)
         .values(**values)
         .on_conflict_do_update(constraint=table.primary_key, set_=replacement)
     )
+
+    db.session.execute(stmt)
