@@ -40,7 +40,7 @@ dependencies = [
     "httpx[http2]>=0.29.0",
     "itsdangerous==2.2.0",
     "jinja2>=3.1.6",
-    "lanpartydb>=0.13.0",
+    "lanpartydb>=0.14.0",
     "markupsafe==3.0.3",
     "mistletoe>=1.6.0",
     "paypal-checkout-serversdk==1.0.3",
